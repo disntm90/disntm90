@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>KNSA 출발 바이오의약품 병목 종목발굴 2026-12-14</title>
+<script>window.onerror=function(m){var r=document.getElementById('root');if(r&&!r.firstChild){r.innerHTML='<div style="padding:24px;color:#f87171;font-family:sans-serif">대시보드를 불러오지 못했습니다. 새로고침해 주세요.<br><small style="color:#94a3b8">'+String(m).slice(0,160)+'</small></div>';}};</script>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0a0f1e;color:#e2e8f0;font-family:'Segoe UI',sans-serif;min-height:100vh;}
+.hdr{background:linear-gradient(135deg,#3d0f2a 0%,#0f1a2e 100%);padding:20px 16px;border-bottom:1px solid #7a1d4a;}
+.hdr h1{font-size:1.35rem;font-weight:700;color:#fff;}
+.hdr .sub{color:#94a3b8;font-size:0.82rem;margin-top:4px;}
+.hdr .back{display:inline-block;margin-bottom:8px;font-size:0.78rem;color:#64748b;text-decoration:none;}
+.tabs{display:flex;overflow-x:auto;background:#0d1426;border-bottom:1px solid #1e2d4a;padding:0 12px;gap:2px;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tb{padding:10px 12px;font-size:0.75rem;color:#64748b;cursor:pointer;border:none;background:none;white-space:nowrap;border-bottom:2px solid transparent;}
+.tb.on{color:#ec4899;border-bottom-color:#ec4899;}
+.cnt{padding:14px;max-width:780px;margin:0 auto;}
+.card{background:#111827;border:1px solid #4a1d34;border-radius:12px;padding:14px;margin-bottom:14px;}
+.card h2{font-size:0.95rem;font-weight:600;color:#e2e8f0;margin-bottom:12px;}
+.bx{background:rgba(236,72,153,0.08);border:1px solid rgba(236,72,153,0.3);border-radius:8px;padding:12px;margin-bottom:10px;}
+.bx .bt{font-size:0.78rem;font-weight:600;color:#ec4899;margin-bottom:5px;}
+.bx .bd{font-size:0.82rem;color:#94a3b8;line-height:1.6;}
+.dx{background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:12px;margin-bottom:10px;}
+.dx .dt{font-size:0.78rem;font-weight:600;color:#ef4444;margin-bottom:5px;}
+.dx .dd{font-size:0.82rem;color:#94a3b8;line-height:1.6;}
+.badge{display:inline-block;padding:2px 7px;border-radius:9999px;font-size:0.68rem;font-weight:600;background:rgba(236,72,153,0.15);color:#ec4899;}
+canvas{max-width:100%;}
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:0.75rem;}
+th{background:#0d1426;color:#64748b;padding:7px 8px;text-align:left;border-bottom:1px solid #1e2d4a;white-space:nowrap;}
+td{padding:7px 8px;border-bottom:1px solid #111827;color:#cbd5e1;}
+.sc{background:#0d1426;border:1px solid #1e2d4a;border-radius:10px;padding:13px;margin-bottom:12px;}
+.sc-h{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.sc-tk{font-size:0.95rem;font-weight:700;color:#ec4899;}
+.sc-pos{font-size:0.7rem;color:#94a3b8;margin:2px 0;}
+.sc-bom{font-size:0.72rem;color:#06b6d4;margin:0 0 8px;font-weight:600;}
+.sc-pt{font-size:0.8rem;color:#cbd5e1;line-height:1.5;margin-bottom:8px;}
+.pb{height:5px;background:#1e2d4a;border-radius:3px;overflow:hidden;margin-top:5px;}
+.pf{height:100%;border-radius:3px;background:#ec4899;}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.flt button{padding:5px 11px;border-radius:9999px;border:1px solid #7a1d4a;background:#0d1426;color:#94a3b8;font-size:0.72rem;cursor:pointer;}
+.flt button.on{background:#ec4899;color:#1a0010;}
+.rk{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1e2d4a;}
+.rk-n{width:26px;height:26px;border-radius:50%;background:#ec4899;color:#1a0010;font-weight:700;font-size:0.78rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.rk-t{font-size:0.85rem;font-weight:600;color:#e2e8f0;}
+.rk-d{font-size:0.74rem;color:#64748b;}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.mc{background:#0d1426;border-radius:8px;padding:10px;}
+.mc .lb{font-size:0.68rem;color:#64748b;}
+.mc .vl{font-size:0.95rem;font-weight:700;margin-top:3px;}
+.g{color:#10b981;}
+.map{font-size:0.72rem;color:#94a3b8;line-height:1.8;white-space:pre;overflow-x:auto;font-family:monospace;}
+.src{font-size:0.68rem;color:#475569;margin-top:8px;line-height:1.5;}
+.card table{min-width:520px;}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+var e = function(tag, props){var a=[tag,props];for(var i=2;i<arguments.length;i++)a.push(arguments[i]);return React.createElement.apply(React,a);};
+var useState=React.useState, useEffect=React.useEffect, useRef=React.useRef;
+
+var BOM = [
+  {item:'① 원료의약품(DS) — 세포배양 생산', fn:'릴로나셉트(IL-1 Trap, Fc 융합단백질)를 CHO 세포로 생산. Regeneron 생산 → Samsung Biologics로 기술이전(2024 계약, 완료 여부 미확인)', sup:'Regeneron(참고)·Samsung Biologics(207940, 참고)', cost:'~35~45%', bn:'생산량', st:'중류'},
+  {item:'② 세포배양 배지·버퍼', fn:'세포 성장·정제 공정 용액. 허가 서류에 한번 등재되면 교체가 어렵다', sup:'TKNO(GMP 커스텀) · Thermo/Merck(대형)', cost:'~5~10%', bn:'재료', st:'상류'},
+  {item:'③ Protein A 레진·정제 필터', fn:'Fc 융합단백질·항체 1차 정제의 표준. 레진 1g당 비용이 재사용 횟수에 따라 $3~67로 20배 차이', sup:'RGEN(Protein A 리간드 지배적 공급, Cytiva·Purolite 레진에 공급)', cost:'~10~15%', bn:'수율', st:'상류'},
+  {item:'④ 공정 불순물(HCP) 시험', fn:'숙주세포단백질 잔류 검사 — 출하 승인의 사실상 표준 키트', sup:'MRVI(Cygnus HCP ELISA)', cost:'~1~3%', bn:'인증', st:'상류'},
+  {item:'⑤ 동결건조 유리 바이알·튜빙', fn:'ARCALYST = 220mg 동결건조 분말 단회용 유리 바이알', sup:'1SXP(SCHOTT Pharma)·GXI(Gerresheimer)·STVN', cost:'~3~5%', bn:'재료', st:'중류'},
+  {item:'⑥ 고무마개·씰(엘라스토머)', fn:'바이알·시린지 밀봉. 약물과 직접 닿아 허가 변경이 매우 어렵다', sup:'WST(West, 고가치 부품 지배)', cost:'~2~4%', bn:'인증', st:'중류'},
+  {item:'⑦ 무균 충전·멸균 검증', fn:'충전 라인 무균성 검증 — 생물학적 지시체(BI)로 멸균 공정 적합성 입증', sup:'MLAB(Mesa Labs BI) · 충전 CDMO(미확인)', cost:'~10~15%', bn:'인증', st:'중류'},
+  {item:'⑧ 프리필드시린지·오토인젝터 (차세대)', fn:'KPL-387 월 1회 피하주사 → 주 1회 바이알 재구성(3시간 내 사용)의 불편을 해소할 제형', sup:'STVN(시린지·오토인젝터 플랫폼)·YPSN(YpsoMate)·WST', cost:'~5~10%', bn:'생산량', st:'중류'},
+  {item:'⑨ 콜드체인 물류', fn:'2~8°C 냉장 유통. 초저온은 세포·유전자치료제 중심', sup:'CYRX(Cryoport — 초저온 중심, ARCALYST와는 간접)', cost:'~2~5%', bn:'열', st:'하류'},
+  {item:'⑩ 전문약국·허브 서비스', fn:'Kiniksa OneConnect 허브 → 지정 전문약국 경유 환자 공급', sup:'BTSG(BrightSpring 전문·주입약국) · OPCH(인수 진행 중, 제외)', cost:'유통마진', bn:'유통', st:'하류'}
+];
+
+var STOCKS = [
+  {t:'MLAB', nm:'Mesa Laboratories', bom:'⑦ 멸균 검증 생물학적 지시체(BI)', price:'$150.82 (12/11)', mc:'~$0.85B', mcn:0.85, pos:'중류(무균공정)·인증★★★ 핵심노드', moat:'높음', pt:'무균 충전·멸균 공정을 검증하는 생물학적 지시체 — 규제상 생략 불가한 "언섹시" 인증 병목. 매출은 +2.6%로 느리지만 조정 EBITDA +21%, 매출총이익률 64.0%(+2.5%p), 멸균 부문 69.9%. $40M 자사주매입, CJS Outperform $180.', mb:5.0, p52:null, bn:'인증'},
+  {t:'STVN', nm:'Stevanato Group', bom:'⑤⑧ 바이알·시린지·오토인젝터 플랫폼', price:'$14.00 (12/4)', mc:'~$4.2B(추정)', mcn:4.2, pos:'중류(용기·디바이스)·생산량★★ 역발상', moat:'높음', pt:'EZ-fill 바이알·카트리지·시린지와 오토인젝터 플랫폼, 검사장비까지 보유. 한 GLP-1 고객 재고 조정으로 2027 성장 가이던스를 저한자릿수로 낮춰 하루 −24~28%, 52주 범위 하단(16%). 단 비GLP-1 바이오 매출 +30%↑, 조정 EBITDA 마진 27.2%(+1.5%p). 월 1회 피하주사(KPL-387 같은) 전환 수요의 직접 수혜.', mb:5.5, p52:16, bn:'생산량'},
+  {t:'1SXP', nm:'SCHOTT Pharma (Xetra)', bom:'⑤ 의약품 유리 튜빙·바이알·프리필드시린지', price:'€19.40 (12/11)', mc:'~€2.9B(추정)', mcn:3.3, pos:'상류(유리 소재)·재료★★', moat:'매우 높음', pt:'의약품용 유리 튜빙 원천 공급사 — 바이알·시린지의 소재 단계 병목. FY2026 매출 €1,054M(+6.2% cc), FCF 약 3배, 순부채 절반 이하로 감소. 2027 가이던스(유기 +2~5%) 실망에 12/8 −13.4%. 재무 개선 + 가격 조정 조합.', mb:6.0, p52:null, bn:'재료'},
+  {t:'MRVI', nm:'Maravai LifeSciences', bom:'④ HCP 불순물 시험 키트(Cygnus)', price:'$6.48 (12/11)', mc:'~$0.97B', mcn:0.97, pos:'상류(품질시험)·인증★★', moat:'높음', pt:'Cygnus HCP ELISA는 바이오의약품 출하 시험의 사실상 표준 — Protein A(이미 주목) 옆 BOM의 "옆으로 보기" 후보. Q3 매출 $45.9M(+10%), 조정 EBITDA 흑자($5.8M), 연간 가이던스 상향. 단 Q4 암시 성장률 ~2%로 둔화, 순부채 약 $74M.', mb:5.0, p52:56, bn:'인증'},
+  {t:'CYRX', nm:'Cryoport', bom:'⑨ 초저온 콜드체인(세포·유전자치료제)', price:'~$19.28 (11/6, 12월 미확인)', mc:'~$0.9~1.05B', mcn:1.0, pos:'하류(물류)·열★', moat:'보통~높음', pt:'상업용 세포·유전자치료제 23종, 임상 788건 지원. Q3 매출 $50.2M(+14%), 조정 EBITDA 2분기 연속 흑자, 연간 가이던스 상향, Needham 목표 $28. ※ARCALYST(2~8°C 냉장)와는 직접 연결이 약하다 — 바이오의약품 콜드체인 병목의 대표 소형주로 포함.', mb:5.5, p52:null, bn:'열'},
+  {t:'TKNO', nm:'Alpha Teknova', bom:'② GMP 커스텀 배지·버퍼', price:'$8.14 (12/8)', mc:'~$0.51B', mcn:0.51, pos:'상류(공정소재)·재료★★', moat:'보통', pt:'GMP 등급 커스텀 배지·버퍼 — 허가 서류 등재 후 전환 비용이 크다. Q3 매출 $12.7M(+22%), 임상 솔루션 +86%, 매출총이익률 38.0%(+7.3%p), 가이던스 상향. 단 52주 범위 상단(82%)·10월 $5.00 증자 — 추격 주의.', mb:4.0, p52:82, bn:'재료'},
+  {t:'GXI', nm:'Gerresheimer (Xetra)', bom:'⑤ 유리 바이알·시린지·카트리지', price:'€36.22 (12/14)', mc:'~€1.25B(추정)', mcn:1.4, pos:'중류(용기)·재료 — 턴어라운드', moat:'높음', pt:'유리 1차 포장 + 펜·흡입기 위탁 생산. 2026년 실적 전망 하향·FCF 적자·약 €20억 차입 차환으로 2월 €14.92까지 급락 후, 사업 매각·새 CEO로 반등해 12/14 52주 신고가(Berenberg Buy €47). 이미 +143% 반등 — 추격 위험.', mb:2.5, p52:100, bn:'재료'},
+  {t:'CDXS', nm:'Codexis', bom:'수율 — 효소 공정(siRNA 제조, 간접)', price:'~$1.12 (12/10)', mc:'~$0.12B', mcn:0.12, pos:'상류(효소)·수율 — 투기', moat:'보통', pt:'설계 효소로 올리고뉴클레오티드(siRNA) 제조 수율 개선(ECO Synthesis). Q3 매출 $19.3M(+124%), 제품 총이익률 74.5%. 52주 하단(11%). ※항체·융합단백질 공급망이 아닌 siRNA 쪽 — 연결 약함, 소형·차입·증자 리스크 최대.', mb:4.5, p52:11, bn:'수율'},
+  {t:'RGEN', nm:'Repligen (기준초과·참고)', bom:'③ Protein A 리간드 + 여과(+BioLife 인수)', price:'$177.24 (12/9)', mc:'~$11.3B', mcn:11.3, pos:'상류(정제)·수율·재료★★★ — 이미 주목', moat:'매우 높음', pt:'Protein A 리간드의 지배적 공급사 — Fc 융합단백질·항체 정제의 핵심 병목. 10/6 BioLife(BLFS) 인수 완료. Q3 매출 $209M(+11%, 유기 +12.5%), 연간 가이던스 상향, Jefferies Buy $200·Wells Fargo $220. 시총 기준 초과 + 52주 상단(78%) → 참고.', mb:3.5, p52:78, bn:'수율'},
+  {t:'WST', nm:'West Pharmaceutical (기준초과·참고)', bom:'⑥ 고무마개·플런저(고가치 부품)', price:'$359.82 (12/8)', mc:'~$25B(추정)', mcn:25, pos:'중류(밀봉)·인증★★★ — 이미 주목', moat:'매우 높음', pt:'바이오·GLP-1용 엘라스토머 마개·플런저 — 약물 접촉 부품이라 교체가 극히 어렵다. Q3 매출 $874.5M(+8.7%), 고가치 부품 +19.7%, 조정 EPS +35.7%, 가이던스 상향·자사주 $685M. 대형주 참고.', mb:5.5, p52:63, bn:'인증'},
+  {t:'YPSN', nm:'Ypsomed (SIX, 기준초과·참고)', bom:'⑧ 오토인젝터·펜(YpsoMate)', price:'~CHF 450 (12/14)', mc:'~CHF 6B(추정)', mcn:6.5, pos:'중류(디바이스)·생산량★★', moat:'높음', pt:'자가주사 오토인젝터 플랫폼. 딜리버리 부문 매출 +17.5%, 신규 고객 프로젝트 30건(사상 최다), 가이던스 상향. 단 사상 최고가(CHF 458.4, 12/9) 근처이고 애널 평균 목표(CHF ~403)를 웃돈다 — 추격 구간.', mb:3.5, p52:null, bn:'생산량'},
+  {t:'BTSG', nm:'BrightSpring Health (기준초과·참고)', bom:'⑩ 전문·주입약국(Onco360·CarePathRx)', price:'~$68~71 (12/9)', mc:'~$13.9B', mcn:13.9, pos:'하류(유통)·유통★★', moat:'보통~높음', pt:'희귀질환·제한유통 바이오의약품을 다루는 전문약국. Q3 매출 $4.21B(+26.4%), 전문·주입 부문 +33.8%, 조정 EBITDA +42%. 동종 Option Care(OPCH)는 $32.05 현금 인수 진행 중 — 하류 유통 자산의 가치 재평가 신호.', mb:5.0, p52:null, bn:'유통'}
+];
+
+var BN = ['전체','인증','생산량','재료','수율','열','유통'];
+
+function mk(cRef,chRef,cfg,deps){useEffect(function(){if(!cRef.current)return;if(chRef.current)chRef.current.destroy();chRef.current=new Chart(cRef.current,cfg);return function(){if(chRef.current){chRef.current.destroy();chRef.current=null;}};},deps||[]);}
+function bx(t,d){return e('div',{className:'bx'},t?e('div',{className:'bt'},t):null,e('div',{className:'bd'},d));}
+function dx(t,d){return e('div',{className:'dx'},t?e('div',{className:'dt'},t):null,e('div',{className:'dd'},d));}
+function tbl(h,rows){return e('div',{className:'table-wrap'},e('table',null,e('thead',null,e('tr',null,h.map(function(x,i){return e('th',{key:i},x);}))),e('tbody',null,rows.map(function(r,i){return e('tr',{key:i},r.map(function(c,j){return e('td',{key:j},c);}));}))));}
+
+function Tab1(){
+  return e('div',null,
+    e('div',{className:'card'},
+      e('h2',null,'🧭 출발점 — KNSA (Kiniksa Pharmaceuticals)'),
+      e('div',{className:'mg'},
+        e('div',{className:'mc'},e('div',{className:'lb'},'주가 (12/10 종가)'),e('div',{className:'vl'},'$100.88 (−9%)')),
+        e('div',{className:'mc'},e('div',{className:'lb'},'YTD (근사)'),e('div',{className:'vl g'},'약 +169%')),
+        e('div',{className:'mc'},e('div',{className:'lb'},'ARCALYST Q3 매출'),e('div',{className:'vl g'},'$286.0M (+58%)')),
+        e('div',{className:'mc'},e('div',{className:'lb'},'2026 매출 가이던스'),e('div',{className:'vl'},'$1.045~1.050B')),
+        e('div',{className:'mc'},e('div',{className:'lb'},'현금 (부채 0)'),e('div',{className:'vl'},'$568.8M')),
+        e('div',{className:'mc'},e('div',{className:'lb'},'애널 평균 목표'),e('div',{className:'vl'},'$102.62'))),
+      bx(null,'재발성 심낭염 치료제 ARCALYST(릴로나셉트, IL-1 차단 융합단백질)가 1년 새 매출 +55~58%로 성장. Regeneron과 이익 50:50 분배. 처방의 약 5,450명, 다재발 환자의 약 23%만 사용 중. 차기작 KPL-387(월 1회 피하주사)은 3상(PASTORALE), 2028~29년 출시 목표. 12/10 AC Immune에서 경구 NLRP3 억제제(KPL-630) 도입(총액 약 $8.1억).'),
+      dx('KNSA 자체는 발굴 대상이 아님','시가총액 약 $7.5~8B(추정, 미확인) — 기준($5B) 초과, YTD +169%로 이미 크게 올랐다. 이 대시보드는 KNSA를 "터미널 제품의 주인"으로 놓고 그 생산·유통을 떠받치는 병목 공급사를 찾는다.')),
+    e('div',{className:'card'},
+      e('h2',null,'📋 L1·L2 — 터미널 제품 BOM: ARCALYST 1바이알 (10개 라인아이템)'),
+      bx(null,'터미널(L1) = 주 1회 투여하는 220mg 동결건조 분말 단회용 유리 바이알(환자가 2.3mL 멸균수로 재구성 후 3시간 내 사용). 차세대 KPL-387은 월 1회 피하주사 → 프리필드시린지·오토인젝터 BOM(⑧)이 새로 열린다. 원가비중은 바이오의약품 원가 구조 일반론에 근거한 추정치다.'),
+      tbl(['BOM 항목','기능·병목','공급사','원가비중(추정)','병목','단계'],BOM.map(function(b){return [b.item,b.fn,b.sup,b.cost,e('span',{className:'badge'},b.bn),b.st];}))),
+    e('div',{className:'card'},
+      e('h2',null,'🔎 L3 — BOM 항목별 병목 검증'),
+      tbl(['BOM','병목','확인 질문 → 답','대체가능성'],[
+        ['① DS 생산','생산량','CDMO 대형 캐파가 부족한가? → 삼성바이오 78.4만L로 확충 중, 기술이전 완료 미확인','보통'],
+        ['③ Protein A','수율·재료','대체 정제 기술이 있는가? → 표준 공정, 리간드 공급 집중','낮음'],
+        ['④ HCP 시험','인증','시험법을 바꾸면 재검증이 필요한가? → 허가 서류 등재','낮음'],
+        ['⑤ 유리 바이알','재료','의약품용 유리 튜빙 공급원이 적은가? → 소수 과점','낮음~보통'],
+        ['⑥ 고무마개','인증','약물 접촉 부품 변경 시 재허가? → 예','낮음'],
+        ['⑦ 멸균 검증','인증','멸균 공정 검증을 생략할 수 있는가? → 불가(규제)','낮음'],
+        ['⑧ 오토인젝터','생산량','디바이스 플랫폼 캐파가 수요를 따라가는가? → GLP-1 이후 바이오 수요로 확대','보통'],
+        ['⑨ 콜드체인','열','온도 이탈 시 폐기? → 예, 단 2~8°C는 범용 물류도 가능','보통~높음'],
+        ['⑩ 전문약국','유통','제한유통망 진입이 어려운가? → 지정 약국 체계','보통']])),
+    e('div',{className:'card'},
+      e('h2',null,'🗺️ 밸류체인 맵'),
+      e('p',{className:'map'},
+'[메가트렌드: 항체·융합단백질 수요 증가 × 정맥주사→피하주사 전환 × 공급망 다변화]\n\n→ 상류(소재·시험)            → 중류(생산·충전·디바이스)       → 하류(유통)\n  ③ RGEN Protein A(참고)        ① Samsung Bio DS(참고)          ⑨ CYRX 콜드체인\n ★④ MRVI HCP 시험·인증          ⑤ STVN·GXI 바이알·시린지        ⑩ BTSG 전문약국(참고)\n  ② TKNO GMP 배지·버퍼        ★⑦ MLAB 멸균 검증·인증\n ★⑤ 1SXP 유리 튜빙·재료         ⑥ WST 고무마개(참고)\n  ·  CDXS 효소(간접)           ★⑧ STVN 오토인젝터 플랫폼\n                                 ⑧ YPSN 오토인젝터(참고)\n\n  ★ = 시총 $5B 이하 핵심노드')),
+    e('div',{className:'card'},
+      e('h2',null,'💡 핵심 파생 논리 (옆으로 보기)'),
+      bx('Protein A(이미 주목) 옆 → 품질시험·멸균 검증','RGEN은 이미 시총 $11B·52주 상단. 같은 정제·출하 단계에서 반드시 거쳐야 하지만 덜 주목받는 BOM이 HCP 불순물 시험(MRVI)과 멸균 검증 지시체(MLAB) — 둘 다 규제 문서에 등재되면 바꾸기 어려운 "인증" 병목이고 시총 $1B 안팎.'),
+      bx('주 1회 바이알 → 월 1회 피하주사','ARCALYST의 약점은 매주 바이알을 재구성해 3시간 안에 써야 하는 불편. KPL-387 같은 월 1회 피하주사는 프리필드시린지·오토인젝터 수요를 만든다. 그 플랫폼을 가진 STVN은 GLP-1 고객 재고 조정으로 52주 하단 — 비GLP-1 바이오 수요(+30%↑)가 이를 메우는지가 관건.'),
+      bx('GLP-1 둔화의 역발상','2027 GLP-1 용기 수요 둔화로 STVN·SCHOTT Pharma가 급락했다. 바이오의약품 전반의 피하주사 전환은 계속되므로, 용기·디바이스 병목 공급사의 일시적 저평가 구간일 수 있다(단 재고 조정 기간 리스크).'))
+  );
+}
+
+function Tab2(){
+  var cr=useRef(null),cc=useRef(null);
+  mk(cr,cc,{type:'bar',data:{labels:['단일사용 바이오공정','단일사용 바이오리액터','바이오 CDMO','프리필드시린지','오토인젝터','제약 콜드체인'],datasets:[{label:'2025 ($B)',data:[28.9,5.47,25.3,8.7,10.2,16.8],backgroundColor:'#ec4899'},{label:'목표연도 ($B)',data:[null,13.07,38.3,18.1,28.4,31.5],backgroundColor:'#64748b'}]},options:{plugins:{legend:{labels:{color:'#94a3b8'}}},scales:{x:{ticks:{color:'#94a3b8',font:{size:9}}},y:{ticks:{color:'#64748b'},grid:{color:'#1e2d4a'}}}}});
+  return e('div',null,
+    e('div',{className:'card'},
+      e('h2',null,'🔬 ① 기존 기술의 근본 한계 3가지'),
+      bx('① 스테인리스 배치 생산 — 캐파·에너지','고정식 스테인리스 설비는 짓는 데 수년·수억 달러, 세척·멸균에 증기와 정제수를 대량 소모(2,000L 10배치 사례 약 4,900MJ, 업계 자료). 항체·GLP-1 수요 급증기에 증설 속도가 수요를 못 따라간다.'),
+      bx('② Protein A 정제 비용','항체·Fc 융합단백질 1차 정제의 표준이지만 레진 비용이 재사용 횟수에 따라 항체 1g당 약 $67(5회) ~ $3(100회)로 20배 차이. 소규모 임상 생산에선 총원가의 19%, 상업 생산에선 3%(Cytiva). 생산 수율이 오를수록 정제 단계가 병목이 된다.'),
+      bx('③ 정맥주사·동결건조 바이알의 투여 부담','정맥주사 Keytruda 1회 의자 점유 약 117분. ARCALYST처럼 매주 바이알을 재구성해야 하는 제형은 환자 순응도를 떨어뜨린다 — 병원·환자 모두 "더 간단한 투여"를 요구.')),
+    e('div',{className:'card'},
+      e('h2',null,'⚡ ② 신기술 우위성 (정량 비교)'),
+      tbl(['신기술','기존 대비','근거'],[
+        ['단일사용(싱글유즈) 설비','설비투자 27~50% 절감(세척 시스템 불필요). 단 고가동률에선 소모품 비용이 5년 내 절감분 상쇄 가능','Lab Manager'],
+        ['피하주사 전환','투여 약 2분 vs 정맥 30분, 의료진 시간 −45.7%, 의자 점유 −49.7%, 반응률 45% vs 42%(동등)','Keytruda Qlex, FDA 2025.9'],
+        ['월 1회 피하주사(KPL-387)','주 1회 → 월 1회 투여, 재구성 불필요(제형 미확정)','Kiniksa 3상 설계'],
+        ['연속공정·고역가 세포주','정량 수치 확보 못함','재확인']])),
+    e('div',{className:'card'},
+      e('h2',null,'📅 ③ 결정적 흐름 3단계'),
+      bx('1단계 — 수요 폭발 (2020~2023)','GLP-1 비만·당뇨약 붐과 항체 수요 증가. 삼성바이오 5공장(18만L, 약 $15억) 착공(2023). 용기·디바이스·정제 소재 전반의 공급 부족.'),
+      bx('2단계 — 빅파마 전략 투자 (2024~2025)','Novo Holdings의 Catalent $165억 인수(2024.12), Lonza의 Genentech 바카빌 공장 $12억 인수(약 33만L), Lilly의 미국 제조 누적 $500억+ 약정(2025.2).'),
+      bx('3단계 — 성숙·재편 (2025~현재)','삼성바이오 세계 최대 78.4만L(2032년 132.4만L 목표). 2026 하반기 GLP-1 재고 조정으로 용기 업체(STVN·SCHOTT) 가이던스 하향 — "GLP-1 일변도 → 일반 바이오의약품 피하주사 전환"으로 수요 축이 이동 중.')),
+    e('div',{className:'card'},
+      e('h2',null,'📊 ④ 시장 규모'),
+      e('canvas',{ref:cr}),
+      tbl(['시장','현재','CAGR','목표'],[
+        ['단일사용 바이오공정','$28.9B(2025) → $33.0B(2026, +14.2%)','14.2%','2031 (Mordor)'],
+        ['단일사용 바이오리액터','$5.47B(2025)','15.8%','$13.07B(2031)'],
+        ['바이오 CDMO','$25.3B(2025)','7.1%','$38.3B(2031)'],
+        ['프리필드시린지','$8.7B(2025)','9.7%','$18.1B(2033)'],
+        ['오토인젝터','$10.2B(2025)','13.8%','$28.4B(2033)'],
+        ['제약 콜드체인','$16.8B(2025)','9.3%','$31.5B(2032)']]),
+      dx(null,'시장조사 업체 추정치이며 업체마다 범위 정의가 크게 다르다(콜드체인은 $17B~$233B). 순위·방향 참고용.'))
+  );
+}
+
+function Tab3(){
+  var fs=useState('전체'),fil=fs[0],set=fs[1];
+  var list=fil==='전체'?STOCKS:STOCKS.filter(function(s){return s.bn===fil;});
+  return e('div',null,e('div',{className:'card'},
+    e('h2',null,'🔍 발굴종목 12개 (시총 $5B 이하 8개 + 기준초과 참고 4개)'),
+    dx('⚠️ 데이터 고지','RSI(14)는 어느 출처에서도 확인하지 못해 표기하지 않았다 — 대신 확인된 가격으로 계산한 "52주 범위 내 위치(%)"를 쓴다. 해외(스위스·독일) 종목은 현지 통화, 시총 "추정"은 주가×주식수 계산치. 투자 권유 아님.'),
+    e('div',{className:'flt'},BN.map(function(b,i){return e('button',{key:i,className:fil===b?'on':'',onClick:function(){set(b);}},b);})),
+    list.map(function(s,i){return e('div',{key:i,className:'sc'},
+      e('div',{className:'sc-h'},e('div',null,e('div',{className:'sc-tk'},s.t+' — '+s.nm),e('div',{className:'sc-pos'},s.pos+' · 대체불가성 '+s.moat)),
+        e('div',{style:{textAlign:'right'}},e('div',{style:{fontSize:'0.82rem',fontWeight:700}},s.price),e('div',{style:{fontSize:'0.7rem',color:'#64748b'}},'시총 '+s.mc))),
+      e('div',{className:'sc-bom'},'BOM 항목: '+s.bom),
+      e('div',{className:'sc-pt'},s.pt),
+      e('div',{style:{display:'flex',justifyContent:'space-between',fontSize:'0.72rem',color:'#64748b'}},e('span',null,'멀티배거 '+s.mb+'/8'),e('span',null,'52주 위치 '+(s.p52===null?'미확인':s.p52+'%'))),
+      e('div',{className:'pb'},e('div',{className:'pf',style:{width:(s.mb/8*100)+'%'}}))
+    );})
+  ));
+}
+
+function Tab4(){
+  var a=useRef(null),ac=useRef(null),b=useRef(null),bc=useRef(null),c=useRef(null),cc=useRef(null);
+  var L=STOCKS.map(function(s){return s.t;});
+  var P=STOCKS.filter(function(s){return s.p52!==null;});
+  mk(a,ac,{type:'bar',data:{labels:L,datasets:[{data:STOCKS.map(function(s){return s.mcn;}),backgroundColor:STOCKS.map(function(s){return s.mcn<=5?'#ec4899':'#64748b';})}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{type:'logarithmic',ticks:{color:'#64748b'}},y:{ticks:{color:'#94a3b8',autoSkip:false,font:{size:10}}}}}});
+  mk(b,bc,{type:'bar',data:{labels:L,datasets:[{data:STOCKS.map(function(s){return s.mb;}),backgroundColor:'#10b981'}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{min:0,max:8,ticks:{color:'#64748b'}},y:{ticks:{color:'#94a3b8',autoSkip:false,font:{size:10}}}}}});
+  mk(c,cc,{type:'bar',data:{labels:P.map(function(s){return s.t;}),datasets:[{data:P.map(function(s){return s.p52;}),backgroundColor:P.map(function(s){return s.p52>75?'#ef4444':s.p52<30?'#10b981':'#f59e0b';})}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{min:0,max:100,ticks:{color:'#64748b'}},y:{ticks:{color:'#94a3b8',autoSkip:false,font:{size:10}}}}}});
+  return e('div',null,
+    e('div',{className:'card'},e('h2',null,'📊 시가총액 ($B, 로그 — 분홍 = $5B 이하)'),e('canvas',{ref:a}),e('div',{className:'src'},'유로·스위스프랑 종목은 대략적인 달러 환산 추정치.')),
+    e('div',{className:'card'},e('h2',null,'🔟 멀티배거 점수 (8점 만점)'),e('canvas',{ref:b})),
+    e('div',{className:'card'},e('h2',null,'📈 52주 범위 내 위치 (%) — RSI 대용'),e('canvas',{ref:c}),e('div',{className:'src'},'0% = 52주 최저, 100% = 52주 최고. 초록(<30%) 저점권 · 빨강(>75%) 추격 주의. 52주 범위를 확인하지 못한 MLAB·1SXP·CYRX·YPSN·BTSG는 제외.')));
+}
+
+function Tab5(){
+  var ss=useState(STOCKS[1]),sel=ss[0],set=ss[1];
+  var r=useRef(null),rc=useRef(null);
+  var D={MLAB:[1,0.5,1,0.5,0.5,0.5,0.5,0.5],STVN:[1,0.5,1,0.5,0.5,0.5,0.5,1],'1SXP':[1,0.5,0.5,0.5,1,0.5,1,1],MRVI:[1,0.5,1,0.5,0.5,0.5,0.5,0.5],CYRX:[1,0.5,1,0.5,0.5,1,0.5,0.5],TKNO:[1,0,1,0.5,0,1,0.5,0],GXI:[1,1,0,0,0,0.5,0,0],CDXS:[1,1,0.5,0.5,0,0.5,0,1],RGEN:[0,0,0.5,0.5,0.5,1,0.5,0.5],WST:[0,0.5,1,0.5,1,1,1,0.5],YPSN:[0.5,0,0.5,0.5,0.5,1,0.5,0],BTSG:[0.5,0.5,1,0.5,0.5,1,0.5,0.5]};
+  var Q=['1. 아직 충분히 작은가 ($5B↓)','2. 미래를 과대반영하지 않았나','3. 매출보다 EBITDA·FCF 개선','4. 자산증가 ≤ EBITDA 증가','5. FCF yield 합리적','6. 실제 수요·주문과 연결','7. 고금리 내성(부채·현금)','8. 추격매수 구간 아님'];
+  mk(r,rc,{type:'radar',data:{labels:['소형','밸류','이익개선','자산효율','FCF','수요','재무','추격X'],datasets:[{label:sel.t,data:D[sel.t],backgroundColor:'rgba(236,72,153,0.2)',borderColor:'#ec4899'}]},options:{plugins:{legend:{labels:{color:'#94a3b8'}}},scales:{r:{min:0,max:1,ticks:{display:false},grid:{color:'#1e2d4a'},angleLines:{color:'#1e2d4a'},pointLabels:{color:'#94a3b8'}}}}},[sel]);
+  var v=D[sel.t];
+  return e('div',null,
+    e('div',{className:'card'},e('h2',null,'🔟 멀티배거 — 종목 선택 (Anna Yartseva 8항목)'),
+      e('div',{className:'flt'},STOCKS.map(function(s,i){return e('button',{key:i,className:sel.t===s.t?'on':'',onClick:function(){set(s);}},s.t);})),
+      e('div',{style:{textAlign:'center',fontSize:'2.4rem',fontWeight:700,color:'#ec4899'}},sel.mb+'/8'),
+      e('div',{style:{textAlign:'center',fontSize:'0.78rem',color:'#94a3b8'}},sel.mb>=6.5?'유망':sel.mb>=4?'보통':'낮음')),
+    e('div',{className:'card'},e('canvas',{ref:r})),
+    e('div',{className:'card'},Q.map(function(q,i){return e('div',{key:i,className:'rk'},e('div',null,v[i]===1?'✅':v[i]===0.5?'⚠️':'❌'),e('div',{style:{flex:1,fontSize:'0.8rem'}},q),e('div',{style:{fontSize:'0.78rem',color:'#94a3b8'}},v[i]+'점'));})),
+    e('div',{className:'card'},dx(null,'워킹페이퍼 기반 통계 신호 — 이 조건 충족이 10배 수익을 보장하지 않음. 성공 기업 중심 표본으로 선택 편향 존재. FCF·52주 범위 등 확인하지 못한 항목은 ⚠️(0.5)로 처리했다. 참고 지표로만 활용.')));
+}
+
+function Tab6(){
+  var R=[
+    ['MLAB','⑦ 멸균 검증 — 인증','"언섹시" 규제 병목, EBITDA +21%, 자사주매입'],
+    ['STVN','⑤⑧ 용기·오토인젝터 — 생산량','GLP-1 재고 조정으로 52주 하단(16%), 비GLP-1 바이오 +30%↑'],
+    ['1SXP','⑤ 유리 튜빙 — 재료','FCF 약 3배·순부채 절반↓, 가이던스 실망으로 급락'],
+    ['MRVI','④ HCP 시험 — 인증','Protein A 옆 BOM, 조정 EBITDA 흑자 전환'],
+    ['CYRX','⑨ 콜드체인 — 열','EBITDA 흑자 지속·가이던스 상향 (ARCALYST와는 간접)'],
+    ['TKNO','② GMP 배지 — 재료','성장 강하나 52주 상단 — 되돌림 대기'],
+    ['CDXS','효소 — 수율(간접)','52주 하단, 초소형·투기'],
+    ['GXI','⑤ 유리 — 재료','턴어라운드지만 신고가·추격 위험']];
+  return e('div',null,
+    e('div',{className:'card'},e('h2',null,'🎯 우선순위 (시총 $5B 이하)'),R.map(function(r,i){return e('div',{key:i,className:'rk'},e('div',{className:'rk-n'},i+1),e('div',null,e('div',{className:'rk-t'},r[0]+' — '+r[1]),e('div',{className:'rk-d'},r[2])));}),
+      e('div',{className:'src'},'참고(기준초과): RGEN·WST·YPSN·BTSG — 병목은 확실하지만 시총이 크거나 이미 고점권.')),
+    e('div',{className:'card'},e('h2',null,'⚡ 촉매'),
+      bx('단기 (~2027 상반기)','KNSA 2026 매출 확정(~$10.5억)·2027 가이던스, Samsung Biologics 기술이전 완료 공시, STVN 비GLP-1 수주 확인, MLAB·MRVI 분기 실적, SCHOTT·Gerresheimer 2027 수요 신호.'),
+      bx('중기 (2027~2029)','KPL-387 3상(PASTORALE) 결과·제형 확정(프리필드시린지/오토인젝터) → 디바이스 공급사 선정, 경구 NLRP3(KPL-630) 2상, Cardiol MAVERIC 3상 결과(2027 중반).')),
+    e('div',{className:'card'},e('h2',null,'🔴 리스크'),
+      dx(null,'① GLP-1 용기 수요 둔화가 2027년까지 이어질 위험(STVN·1SXP·GXI) ② 경구 NLRP3·경쟁약 등장 시 주사형 IL-1 수요 잠식 ③ KNSA는 연 매출 $10억 규모 단일 제품 — 공급사 매출에서 차지하는 비중은 작다(직접 수혜 과대평가 금지) ④ 소형주(TKNO·CDXS·MRVI)의 증자·부채 ⑤ 해외 종목 환율.')),
+    e('div',{className:'card'},e('h2',null,'💼 포트폴리오 제안 (예시)'),
+      tbl(['구분','종목','비중'],[
+        ['인증 병목 (④⑦)','MLAB, MRVI','35%'],
+        ['용기·디바이스 역발상 (⑤⑧)','STVN, 1SXP','35%'],
+        ['콜드체인 (⑨)','CYRX','15%'],
+        ['공정 소재 (②)','TKNO (되돌림 시)','10%'],
+        ['투기 (수율)','CDXS','5%']]),
+      e('div',{className:'src'},'예시 배분이며 투자 권유가 아니다. 개별 종목은 "[티커] 분석해줘"로 심층 분석 가능.'))
+  );
+}
+
+function App(){
+  var sa=useState(0),tab=sa[0],set=sa[1];
+  var T=['🗺️밸류체인','🔬기술분석','🔍발굴종목','📊비교차트','🔟멀티배거','🎯전략'];
+  var P=[Tab1,Tab2,Tab3,Tab4,Tab5,Tab6];
+  return e('div',null,
+    e('div',{className:'hdr'},e('a',{href:'https://disntm90.github.io/disntm90/',className:'back'},'← 목록으로'),e('h1',null,'💉 KNSA 출발 바이오의약품 병목 발굴'),e('div',{className:'sub'},'ARCALYST BOM 10개 · 상류(정제·시험)~하류(유통) · 12개 종목 | 2026-12-14')),
+    e('div',{className:'tabs'},T.map(function(n,i){return e('button',{key:i,className:'tb'+(tab===i?' on':''),onClick:function(){set(i);}},n);})),
+    e('div',{className:'cnt'},e(P[tab],{key:tab})));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(e(App,null));
+</script>
+</body>
+</html>
